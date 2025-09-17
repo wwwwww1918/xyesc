@@ -1,0 +1,87 @@
+<!-- 发布页面结构 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="header-title">发布闲置</text>
+    <text class="header-subtitle">填写商品信息，快速出售闲置物品</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-container">
+    <!-- 商品标题 -->
+    <view class="form-item">
+      <text class="form-label">商品标题 *</text>
+      <input class="form-input" type="text" placeholder="请输入商品标题（如：iPhone 12 128G 蓝色 9成新）" 
+             bindinput="inputTitle" value="{{title}}"/>
+    </view>
+
+    <!-- 商品描述 -->
+    <view class="form-item">
+      <text class="form-label">商品描述 *</text>
+      <textarea class="form-textarea" placeholder="请详细描述商品的新旧程度、使用感受、入手渠道等信息" 
+                bindinput="inputDescription" value="{{description}}"/>
+    </view>
+
+    <!-- 商品价格 -->
+    <view class="form-item">
+      <text class="form-label">商品价格 *</text>
+      <view class="price-input-wrapper">
+        <text class="price-symbol">¥</text>
+        <input class="form-input price-input" type="digit" placeholder="0.00" 
+               bindinput="inputPrice" value="{{price}}"/>
+      </view>
+    </view>
+
+    <!-- 商品分类 -->
+    <view class="form-item">
+      <text class="form-label">商品分类 *</text>
+      <view class="category-list">
+        <view class="category-item {{category === item ? 'active' : ''}}" 
+              wx:for="{{categories}}" 
+              wx:key="index"
+              data-category="{{item}}"
+              bindtap="selectCategory">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 交易地点 -->
+    <view class="form-item">
+      <text class="form-label">交易地点 *</text>
+      <input class="form-input" type="text" placeholder="请输入交易地点（如：东区宿舍、图书馆等）" 
+             bindinput="inputLocation" value="{{location}}"/>
+    </view>
+
+    <!-- 上传图片 -->
+    <view class="form-item">
+      <text class="form-label">商品图片 *</text>
+      <view class="image-upload-container">
+        <!-- 上传按钮 -->
+        <view class="upload-btn" bindtap="uploadImage" wx:if="{{images.length < maxImages}}">
+          <image class="upload-icon" src="/images/upload.png"/>
+          <text class="upload-text">添加图片</text>
+        </view>
+        
+        <!-- 已上传的图片 -->
+        <view class="image-item" wx:for="{{images}}" wx:key="index" wx:for-item="image">
+          <image class="preview-image" src="{{image}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"/>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">
+            <text>×</text>
+          </view>
+        </view>
+      </view>
+      <text class="image-tip">最多上传{{maxImages}}张图片，清晰的图片能提高出售成功率</text>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" type="primary" bindtap="submitPublish">发布商品</button>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <text class="tip-text">温馨提示：请确保所售商品来源合法，描述真实准确</text>
+  </view>
+</view>

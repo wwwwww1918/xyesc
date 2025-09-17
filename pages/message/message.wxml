@@ -1,0 +1,111 @@
+<!-- 消息页面结构 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="header-title">消息中心</text>
+    <text class="header-count" wx:if="{{unreadCount > 0}}">{{unreadCount}}</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <!-- 聊天消息 -->
+    <view class="message-section">
+      <view class="section-title">聊天消息</view>
+      <block wx:if="{{messageList.length > 0}}">
+        <view class="message-item {{item.unread ? 'unread' : ''}}" 
+              wx:for="{{messageList}}" 
+              wx:key="id"
+              wx:if="{{item.type === 'chat'}}"
+              data-id="{{id}}"
+              data-type="{{type}}"
+              data-user-id="{{fromUser.id}}"
+              data-goods-id="{{goodsId}}"
+              bindtap="viewMessageDetail">
+          <!-- 头像 -->
+          <image class="message-avatar" src="{{fromUser.avatar}}" mode="aspectFill"/>
+          
+          <!-- 消息内容 -->
+          <view class="message-content-wrapper">
+            <!-- 头部信息 -->
+            <view class="message-header">
+              <view class="message-name">
+                <text>{{fromUser.name}}</text>
+                <text class="goods-title" wx:if="{{goodsTitle}}">({{goodsTitle}})</text>
+              </view>
+              <text class="message-time">{{time}}</text>
+            </view>
+            
+            <!-- 消息正文 -->
+            <view class="message-body">
+              <text class="message-text">{{content}}</text>
+              <view class="unread-dot" wx:if="{{item.unread}}"></view>
+            </view>
+          </view>
+          
+          <!-- 删除按钮 -->
+          <view class="delete-btn" catchtap="deleteMessage" data-id="{{id}}">
+            <image src="/images/delete.png" class="delete-icon"/>
+          </view>
+        </view>
+      </block>
+      <view class="empty-section" wx:else>
+        <text>暂无聊天消息</text>
+      </view>
+    </view>
+
+    <!-- 系统通知 -->
+    <view class="message-section">
+      <view class="section-title">系统通知</view>
+      <block wx:if="{{messageList.length > 0}}">
+        <view class="message-item system-message {{item.unread ? 'unread' : ''}}" 
+              wx:for="{{messageList}}" 
+              wx:key="id"
+              wx:if="{{item.type === 'system' || item.type === 'notice'}}"
+              data-id="{{id}}"
+              data-type="{{type}}"
+              data-title="{{title || (item.type === 'system' ? '系统通知' : '活动通知')}}"
+              data-content="{{content}}"
+              bindtap="viewMessageDetail">
+          <!-- 图标 -->
+          <view class="system-icon {{item.type === 'system' ? 'system-icon-bg' : 'notice-icon-bg'}}">
+            <image src="/images/{{item.type === 'system' ? 'system' : 'notice'}}.png" class="icon-image"/>
+          </view>
+          
+          <!-- 消息内容 -->
+          <view class="message-content-wrapper">
+            <!-- 头部信息 -->
+            <view class="message-header">
+              <text class="message-name">{{title || (item.type === 'system' ? '系统通知' : '活动通知')}}</text>
+              <text class="message-time">{{time}}</text>
+            </view>
+            
+            <!-- 消息正文 -->
+            <view class="message-body">
+              <text class="message-text">{{content}}</text>
+              <view class="unread-dot" wx:if="{{item.unread}}"></view>
+            </view>
+          </view>
+          
+          <!-- 删除按钮 -->
+          <view class="delete-btn" catchtap="deleteMessage" data-id="{{id}}">
+            <image src="/images/delete.png" class="delete-icon"/>
+          </view>
+        </view>
+      </block>
+      <view class="empty-section" wx:else>
+        <text>暂无系统通知</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && messageList.length === 0}}">
+    <image src="/images/no-message.svg" class="empty-image"/>
+    <text class="empty-text">暂无消息</text>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+{
+  "name": "校园二手转转",
+  "version": "1.0.0",
+  "description": "基于微信小程序开发的校园二手交易平台",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write \"**/*.{js,wxml,wxss,json}\"",
+    "check": "prettier --check \"**/*.{js,wxml,wxss,json}\""
+  },
+  "keywords": [
+    "微信小程序",
+    "校园二手交易",
+    "闲置物品"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

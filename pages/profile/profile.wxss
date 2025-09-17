@@ -1,0 +1,308 @@
+/* 个人主页样式 */
+
+/* 用户信息区域样式 */
+.user-info-section {
+  background-color: #ffffff;
+  padding: 32rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 用户基本信息样式 */
+.user-basic-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.user-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  border: 4rpx solid #f0f0f0;
+}
+
+.user-text-info {
+  flex: 1;
+}
+
+.user-nickname {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-school {
+  font-size: 14px;
+  color: #999999;
+}
+
+.user-settings {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-icon {
+  width: 32rpx;
+  height: 32rpx;
+  opacity: 0.6;
+}
+
+/* 用户统计数据样式 */
+.user-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.stat-text {
+  font-size: 14px;
+  color: #999999;
+}
+
+/* 功能菜单样式 */
+.function-menu {
+  background-color: #ffffff;
+  margin-bottom: 16rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.menu-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 14px;
+  color: #333333;
+}
+
+.arrow-icon {
+  width: 20rpx;
+  height: 20rpx;
+  opacity: 0.5;
+}
+
+/* 标签页容器样式 */
+.tab-container {
+  background-color: #ffffff;
+}
+
+/* 标签按钮样式 */
+.tab-buttons {
+  display: flex;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 24rpx 0;
+  text-align: center;
+  position: relative;
+}
+
+.tab-btn.active text {
+  color: #1296db;
+  font-weight: 500;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #1296db;
+  border-radius: 2rpx;
+}
+
+/* 商品列表样式 */
+.goods-list {
+  padding: 16rpx;
+}
+
+.goods-item {
+  display: flex;
+  margin-bottom: 16rpx;
+  padding: 16rpx;
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.goods-image {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.goods-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.goods-title {
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seller-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.seller-avatar {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.seller-name {
+  font-size: 12px;
+  color: #999999;
+}
+
+.goods-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.goods-price {
+  font-size: 18px;
+  color: #e64340;
+  font-weight: 600;
+}
+
+.goods-status {
+  font-size: 12px;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+}
+
+.goods-status.selling {
+  background-color: #e6f7ff;
+  color: #1296db;
+}
+
+.goods-status.sold {
+  background-color: #f5f5f5;
+  color: #999999;
+}
+
+.goods-likes {
+  font-size: 12px;
+  color: #999999;
+}
+
+.goods-time {
+  font-size: 12px;
+  color: #999999;
+  margin-bottom: 12rpx;
+}
+
+.goods-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  padding: 8rpx 20rpx;
+  font-size: 12px;
+  border-radius: 16rpx;
+  text-align: center;
+}
+
+.edit-btn {
+  background-color: #e6f7ff;
+  color: #1296db;
+  flex: 1;
+}
+
+.delete-btn {
+  background-color: #fff1f0;
+  color: #e64340;
+  flex: 1;
+}
+
+.cancel-btn {
+  background-color: #fff1f0;
+  color: #e64340;
+  flex: 1;
+}
+
+/* 空列表样式 */
+.empty-list {
+  text-align: center;
+  padding: 120rpx 0;
+}
+
+.empty-image {
+  width: 200rpx;
+  height: 200rpx;
+  opacity: 0.5;
+  margin-bottom: 32rpx;
+}
+
+.empty-text {
+  font-size: 14px;
+  color: #999999;
+  margin-bottom: 32rpx;
+}
+
+.publish-btn,
+.browse-btn {
+  display: inline-block;
+  padding: 12rpx 48rpx;
+  background-color: #1296db;
+  color: #ffffff;
+  border-radius: 30rpx;
+  font-size: 14px;
+}
+
+/* 加载状态样式 */
+.loading-state {
+  padding: 40rpx 0;
+  text-align: center;
+  color: #999999;
+  font-size: 14px;
+}

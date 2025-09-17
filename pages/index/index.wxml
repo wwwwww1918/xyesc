@@ -1,0 +1,197 @@
+<!-- 首页页面结构 -->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon class="search-icon" type="search" size="14"/>
+      <input type="text" placeholder="搜索商品" bindconfirm="onSearch" value="{{searchKeyword}}"/>
+    </view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 分类导航 -->
+  <scroll-view scroll-x="true" class="category-scroll" enable-flex>
+    <view class="category-item {{currentCategory === index ? 'active' : ''}}" 
+          wx:for="{{categories}}" 
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="switchCategory">
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <!-- 筛选条 -->
+  <view class="filter-bar">
+    <view class="filter-item {{priceFilter !== '' ? 'active' : ''}}" bindtap="showPriceFilter">
+      <text>价格</text>
+      <view class="filter-icon">
+        <icon type="{{priceFilter === 'asc' ? 'success' : priceFilter === 'desc' ? 'warn' : 'info'}}" size="10"/>
+      </view>
+    </view>
+    <view class="filter-item {{conditionFilter !== '' ? 'active' : ''}}" bindtap="showConditionFilter">
+      <text>成色</text>
+      <view class="filter-icon">
+        <icon type="{{conditionFilter !== '' ? 'success' : 'info'}}" size="10"/>
+      </view>
+    </view>
+    <view class="filter-item {{timeFilter !== '' ? 'active' : ''}}" bindtap="showTimeFilter">
+      <text>时间</text>
+      <view class="filter-icon">
+        <icon type="{{timeFilter !== '' ? 'success' : 'info'}}" size="10"/>
+      </view>
+    </view>
+    <view class="filter-item {{sortFilter !== '' ? 'active' : ''}}" bindtap="showSortFilter">
+      <text>排序</text>
+      <view class="filter-icon">
+        <icon type="{{sortFilter !== '' ? 'success' : 'info'}}" size="10"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 - 价格 -->
+  <view class="filter-modal" wx:if="{{showPriceModal}}" bindtap="hidePriceFilter">
+    <view class="filter-content" catchtap="stopPropagation">
+      <view class="filter-title">价格筛选</view>
+      <view class="filter-options">
+        <view class="filter-option {{priceFilter === 'all' ? 'active' : ''}}" data-value="all" bindtap="selectPriceFilter">不限</view>
+        <view class="filter-option {{priceFilter === '0-100' ? 'active' : ''}}" data-value="0-100" bindtap="selectPriceFilter">0-100元</view>
+        <view class="filter-option {{priceFilter === '100-500' ? 'active' : ''}}" data-value="100-500" bindtap="selectPriceFilter">100-500元</view>
+        <view class="filter-option {{priceFilter === '500-1000' ? 'active' : ''}}" data-value="500-1000" bindtap="selectPriceFilter">500-1000元</view>
+        <view class="filter-option {{priceFilter === '1000+' ? 'active' : ''}}" data-value="1000+" bindtap="selectPriceFilter">1000元以上</view>
+        <view class="filter-option {{priceFilter === 'asc' ? 'active' : ''}}" data-value="asc" bindtap="selectPriceFilter">价格从低到高</view>
+        <view class="filter-option {{priceFilter === 'desc' ? 'active' : ''}}" data-value="desc" bindtap="selectPriceFilter">价格从高到低</view>
+      </view>
+      <view class="filter-actions">
+        <view class="filter-reset" bindtap="resetPriceFilter">重置</view>
+        <view class="filter-confirm" bindtap="confirmPriceFilter">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 - 成色 -->
+  <view class="filter-modal" wx:if="{{showConditionModal}}" bindtap="hideConditionFilter">
+    <view class="filter-content" catchtap="stopPropagation">
+      <view class="filter-title">成色筛选</view>
+      <view class="filter-options">
+        <view class="filter-option {{conditionFilter === 'all' ? 'active' : ''}}" data-value="all" bindtap="selectConditionFilter">不限</view>
+        <view class="filter-option {{conditionFilter === 'brandNew' ? 'active' : ''}}" data-value="brandNew" bindtap="selectConditionFilter">全新</view>
+        <view class="filter-option {{conditionFilter === 'likeNew' ? 'active' : ''}}" data-value="likeNew" bindtap="selectConditionFilter">9成新</view>
+        <view class="filter-option {{conditionFilter === 'good' ? 'active' : ''}}" data-value="good" bindtap="selectConditionFilter">8成新</view>
+        <view class="filter-option {{conditionFilter === 'normal' ? 'active' : ''}}" data-value="normal" bindtap="selectConditionFilter">7成新</view>
+        <view class="filter-option {{conditionFilter === 'poor' ? 'active' : ''}}" data-value="poor" bindtap="selectConditionFilter">6成新以下</view>
+      </view>
+      <view class="filter-actions">
+        <view class="filter-reset" bindtap="resetConditionFilter">重置</view>
+        <view class="filter-confirm" bindtap="confirmConditionFilter">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 - 时间 -->
+  <view class="filter-modal" wx:if="{{showTimeModal}}" bindtap="hideTimeFilter">
+    <view class="filter-content" catchtap="stopPropagation">
+      <view class="filter-title">时间筛选</view>
+      <view class="filter-options">
+        <view class="filter-option {{timeFilter === 'all' ? 'active' : ''}}" data-value="all" bindtap="selectTimeFilter">不限</view>
+        <view class="filter-option {{timeFilter === 'today' ? 'active' : ''}}" data-value="today" bindtap="selectTimeFilter">今天</view>
+        <view class="filter-option {{timeFilter === 'week' ? 'active' : ''}}" data-value="week" bindtap="selectTimeFilter">本周</view>
+        <view class="filter-option {{timeFilter === 'month' ? 'active' : ''}}" data-value="month" bindtap="selectTimeFilter">本月</view>
+        <view class="filter-option {{timeFilter === 'custom' ? 'active' : ''}}" data-value="custom" bindtap="selectTimeFilter">自定义</view>
+      </view>
+      <view class="filter-actions">
+        <view class="filter-reset" bindtap="resetTimeFilter">重置</view>
+        <view class="filter-confirm" bindtap="confirmTimeFilter">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 - 排序 -->
+  <view class="filter-modal" wx:if="{{showSortModal}}" bindtap="hideSortFilter">
+    <view class="filter-content" catchtap="stopPropagation">
+      <view class="filter-title">排序方式</view>
+      <view class="filter-options">
+        <view class="filter-option {{sortFilter === 'default' ? 'active' : ''}}" data-value="default" bindtap="selectSortFilter">默认排序</view>
+        <view class="filter-option {{sortFilter === 'priceAsc' ? 'active' : ''}}" data-value="priceAsc" bindtap="selectSortFilter">价格从低到高</view>
+        <view class="filter-option {{sortFilter === 'priceDesc' ? 'active' : ''}}" data-value="priceDesc" bindtap="selectSortFilter">价格从高到低</view>
+        <view class="filter-option {{sortFilter === 'newest' ? 'active' : ''}}" data-value="newest" bindtap="selectSortFilter">最新发布</view>
+        <view class="filter-option {{sortFilter === 'hottest' ? 'active' : ''}}" data-value="hottest" bindtap="selectSortFilter">人气最高</view>
+      </view>
+      <view class="filter-actions">
+        <view class="filter-reset" bindtap="resetSortFilter">重置</view>
+        <view class="filter-confirm" bindtap="confirmSortFilter">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 - 瀑布流布局 -->
+  <view class="waterfall-container">
+    <block wx:if="{{goodsList.length > 0}}">
+      <!-- 左列 -->
+      <view class="waterfall-column">
+        <view class="goods-card" wx:for="{{goodsList}}" wx:key="id" wx:if="{{index % 2 === 0}}" data-id="{{id}}" bindtap="viewGoodsDetail">
+          <!-- 商品图片 -->
+          <image class="goods-image" src="{{images}}" mode="aspectFill"/>
+          
+          <!-- 商品信息 -->
+          <view class="goods-info">
+            <view class="goods-title">{{title}}</view>
+            <view class="goods-price">¥{{price}}</view>
+            <view class="goods-meta">
+              <view class="goods-location">{{location}}</view>
+              <view class="goods-time">{{time}}</view>
+            </view>
+            
+            <!-- 卖家信息 -->
+            <view class="seller-info">
+              <image class="seller-avatar" src="{{seller.avatar}}" mode="aspectFill"/>
+              <view class="seller-name">{{seller.name}}</view>
+              <view class="goods-likes">
+                <icon type="star" size="12"/>
+                <text>{{likes}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 右列 -->
+      <view class="waterfall-column">
+        <view class="goods-card" wx:for="{{goodsList}}" wx:key="id" wx:if="{{index % 2 === 1}}" data-id="{{id}}" bindtap="viewGoodsDetail">
+          <!-- 商品图片 -->
+          <image class="goods-image" src="{{images}}" mode="aspectFill"/>
+          
+          <!-- 商品信息 -->
+          <view class="goods-info">
+            <view class="goods-title">{{title}}</view>
+            <view class="goods-price">¥{{price}}</view>
+            <view class="goods-meta">
+              <view class="goods-location">{{location}}</view>
+              <view class="goods-time">{{time}}</view>
+            </view>
+            
+            <!-- 卖家信息 -->
+            <view class="seller-info">
+              <image class="seller-avatar" src="{{seller.avatar}}" mode="aspectFill"/>
+              <view class="seller-name">{{seller.name}}</view>
+              <view class="goods-likes">
+                <icon type="star" size="12"/>
+                <text>{{likes}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <image src="/images/empty.svg" class="empty-image"/>
+      <text class="empty-text">暂无商品</text>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+/* 全局样式文件 */
+
+/* 基础重置 */
+page {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+/* 元素重置 */
+view, text, image, button, input, textarea {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
